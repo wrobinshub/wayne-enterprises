@@ -1,0 +1,114 @@
+@font-face {
+  font-family: "Orbitron";
+  src: url("fonts/orbitron.ttf") format("truetype");
+  font-weight: 400 900;
+  font-display: swap;
+}
+:root {
+  --night: #111518;
+  --graphite: #20282C;
+  --silver: #D0CCB5;
+  --ivory: #F5F1E8;
+  --canvas: #F2EBDD;
+  --paper: #FAF9F3;
+  --rule: #B8B6A7;
+  --ink: #364044;
+  --link: #4D594C;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--canvas) url("images/ivory-wall-lights.jpg") center / 100% 100% no-repeat fixed; color: var(--ink); font: 1rem/1.65 "Segoe UI", sans-serif; }
+a { color: var(--link); text-decoration: none; }
+a:hover { color: var(--night); }
+a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .75rem max(5vw, calc((100vw - 76rem)/2)); background: var(--graphite); }
+header a { color: var(--silver); }
+header a:hover { color: var(--ivory); }
+header > a img { display: block; width: 8rem; height: 4rem; object-fit: contain; }
+header nav { display: flex; margin-inline-start: auto; justify-content: flex-end; flex-wrap: wrap; align-items: center; gap: .25rem clamp(.65rem, 1.2vw, 1.1rem); }
+header nav .division-icon { width: 1.125rem; height: 1.125rem; flex: none; }
+header nav a { display: inline-flex; align-items: center; gap: .4rem; min-height: 2.5rem; font-family: "Orbitron", "Segoe UI", sans-serif; font-size: .75rem; font-weight: 600; letter-spacing: .035em; text-transform: uppercase; }
+main {
+  container-type: inline-size;
+  text-align: center;
+  width: min(calc(100% - 2rem), 76rem);
+  margin: clamp(1rem, 3vw, 3rem) auto;
+  padding: clamp(1rem, 4vw, 3.5rem);
+  background: var(--paper);
+  border: 1px solid #85877e;
+  box-shadow: inset 0 0 0 5px var(--silver), inset 0 0 0 6px #a2a297;
+}
+img { max-width: 100%; height: auto; }
+h1, h2, h3 { max-inline-size: 100%; min-inline-size: 0; text-wrap: balance; line-height: 1.2; color: var(--graphite); }
+h1, h2, h3 { font-family: "Orbitron", "Segoe UI", sans-serif; font-weight: 650; text-transform: uppercase; letter-spacing: .035em; overflow-wrap: anywhere; }
+h1 { font-size: clamp(1.4rem, 3.5cqi, 2.65rem); margin: .85em 0 .5em; }
+h2 { font-size: clamp(1.15rem, 2.4cqi, 1.85rem); }
+h3 { font-size: 1.05rem; }
+p {
+  max-width: 90ch;
+  text-align: left;
+  margin-inline: auto;
+}
+p, main ol, main ul:not(.divisions) {
+  font-family: "Futura Light", "Futura PT Light", "Futura PT", Futura, "Century Gothic", "Segoe UI Light", sans-serif;
+  font-size: 14px;
+  font-weight: 300;
+}
+main ol, main ul:not(.divisions) {
+  font-style: italic;
+  width: fit-content;
+  max-width: min(100%, 90ch);
+  margin-inline: auto;
+  padding-inline-start: 2em;
+  list-style-position: outside;
+  text-align: left;
+}
+main section { padding: clamp(1rem, 4vw, 3rem) 0; }
+main img { border-radius: 3px; }
+main > img, section img { max-height: 36rem; object-fit: contain; }
+.hero { container-type: inline-size; margin: 0; min-height: clamp(26rem, 60vw, 40rem); display: grid; align-content: end; justify-items: center; padding: clamp(1.5rem, 6vw, 5rem); background: linear-gradient(0deg, #101417 0%, transparent 80%), url("images/tower-glass-w.png") center/cover; }
+.hero p, .divisions figcaption p { text-align: center; }
+.hero p { color: var(--silver); }
+.hero h1 { color: var(--ivory); font-size: min(5.5cqi, 2.65rem); white-space: nowrap; margin: 0; }
+.divisions { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; padding: 0; }
+.divisions li { background: var(--ivory); border: 1px solid var(--rule); }
+.divisions article { display: grid; grid-template-rows: auto 1fr auto; height: 100%; }
+.divisions figure { display: contents; }
+.divisions figure > img { grid-row: 1; width: 100%; aspect-ratio: 16/10; object-fit: cover; }
+.divisions h2 { margin: 1.2rem 1.25rem .4rem; font-size: 1.3rem; }
+.divisions .card-icon { display: inline-grid; place-items: center; width: 3rem; height: 3rem; background: var(--graphite); border-radius: 50%; }
+.divisions figcaption { padding: 0 1.25rem 1rem; }
+footer { text-align: center; background: var(--graphite); padding: 2rem 5%; color: var(--silver); }
+@media (max-width: 52rem) { .divisions { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 38rem) {
+  header { align-items: center; flex-direction: column; }
+  header nav { margin-inline: 0; justify-content: center; }
+  .divisions { grid-template-columns: 1fr; }
+  figure { margin-inline: 0; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .divisions > li {
+    transition: opacity 220ms ease, filter 220ms ease;
+  }
+  .divisions > li:hover:not(:focus-within) {
+    opacity: 0;
+    filter: blur(6px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .divisions > li { transition: none; }
+}
+@media (any-pointer: fine) {
+  body {
+    --wayne-cursor: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACoAAAAiCAYAAAApkEs2AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAHrSURBVFhH7ZihTsRAEIZ/hUOhcCgcCoVD4VAoHA+AQ/ECKByKF0ChcCgcCoU7hUOhcCjI13Sbub3hOm2vTZt0kj+5XGZuv87OzG5PmphtSzqXdBHQWemP7a2J43urE0lbZdzBmrhcRyZOO5IWkn4CujGBh5I+HR9P1yaOxaNxPFRlgL5L+g3o0iy4Xy6Y+3gigzajkThAYatsMqC7wUDE1qcaPZb07fh4ujNxQEfjbG0XoNRo7uTJgp42WPDRxLH4l+PjiWQsNVObracpoqA2o6kJcx9PKzX65jh5ykGjmbk1oK1rdAhQWzJRUHYrxRTWFpQtnEFn0BpZ0OhBsTHQts00g1pdtQS1c3QQ0Py6FgW9bwHaaeBz1HIckiHOb34s9/H0YeKegnEroE1uT0PLXg+LD4wa6o8s8fR5wFCiLl/LUuFVhCSuGMDUEelmKD+UmY5sUxclOMBYGwZYqkzWWYLmhS69U+WLdBGAz+VLYoLrZPxAAqYsugIDSEOxa0vjZ1MGMKOF7o1emHPxoDTIUjf3ZWSBxZo0HbtAo5LFzlvcxFiMgc9crSsFss8ROkgWPUulQMf+B8vJxWnWSy02MWCZdS8OLJD2bjAKA5bM2u2294JRWfp/gMwyGUYJiaUGo7tHC2ltEpC92B+ww+3nMvodMwAAAABJRU5ErkJggg==");
+    cursor: var(--wayne-cursor) 2 2, auto;
+  }
+  a { cursor: var(--wayne-cursor) 2 2, pointer; }
+}
+@media (min-width: 64rem) {
+  main { width: min(80%, 76rem); }
+}
+
+.site-footer { display: grid; justify-items: center; gap: .5rem; }
+.footer-brand { font: 600 1rem "Orbitron", sans-serif; color: var(--silver); }
+.footer-brand:hover { color: var(--ivory); }
+.site-footer small { color: var(--ivory); }
